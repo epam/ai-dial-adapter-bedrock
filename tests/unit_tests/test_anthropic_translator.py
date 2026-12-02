@@ -33,6 +33,7 @@ async def test_2_plus_3(
             base_url="http://test-app.com/openaiChatCompletions/anthropic",
             http_client=test_http_client,
             max_retries=0,
+            default_headers={"X-DIAL-DEPLOYMENT-ID": "gpt-5.5"},
         ) as client:
             response = await client.messages.create(
                 model="gpt-5.5",
