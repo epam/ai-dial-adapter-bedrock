@@ -30,7 +30,7 @@ aidial-sdk = { version = "0.47.1", extras = ["telemetry", "translators"] }
 anthropic = { version = "0.105.0", extras = ["bedrock"] }
 fastapi = "0.136.3"
 uvicorn = { version = "0.23.2", extras = ["standard"] }
-pydantic = "2.11.2"
+pydantic = "2.14.2"
 numpy = "2.0.0"
 pillow = "13.0.0"
 openai = "2.48.0"
