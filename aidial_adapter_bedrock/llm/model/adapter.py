@@ -81,6 +81,8 @@ async def get_bedrock_adapter(
             | CCD.ANTHROPIC_CLAUDE_V5_SONNET
             | CCD.ANTHROPIC_CLAUDE_V5_OPUS
             | CCD.ANTHROPIC_CLAUDE_V5_FABLE
+            | CCD.ANTHROPIC_CLAUDE_V5_1_FABLE
+            | CCD.ANTHROPIC_CLAUDE_V5_2_FABLE
             | CCD.ANTHROPIC_CLAUDE_V5_5_HAIKU
             | CCD.ANTHROPIC_CLAUDE_V5_5_OPUS
             | CCD.ANTHROPIC_CLAUDE_V5_5_SONNET
@@ -97,7 +99,11 @@ async def get_bedrock_adapter(
                     api_key,
                     upstream_config,
                 )
-        case CCD.AI21_JAMBA_1_5_LARGE_V1 | CCD.AI21_JAMBA_1_5_MINI_V1:
+        case (
+            CCD.AI21_JAMBA_1_5_LARGE_V1
+            | CCD.AI21_JAMBA_1_5_MINI_V1
+            | CCD.MISTRAL_LARGE_2402_V1
+        ):
             return await converse_adapter.create(
                 tools_support=ToolsSupport.NON_STREAMING_ONLY,
                 supported_document_types=ConverseDocumentType.all(),
@@ -127,6 +133,7 @@ async def get_bedrock_adapter(
             CCD.AMAZON_NOVA_MICRO
             | CCD.AMAZON_NOVA_PRO
             | CCD.AMAZON_NOVA_LITE
+            | CCD.AMAZON_NOVA_2_LITE
             | CCD.MINIMAX_M25
         ):
             return await converse_adapter.create(
@@ -145,6 +152,9 @@ async def get_bedrock_adapter(
             | CCD.OPENAI_GPT_OSS_120B
             | CCD.OPENAI_GPT_OSS_SAFEGUARD_20B
             | CCD.OPENAI_GPT_OSS_SAFEGUARD_120B
+            | CCD.QWEN_QWEN3_235B_A22B_2507
+            | CCD.QWEN_QWEN3_CODER_NEXT
+            | CCD.QWEN_QWEN3_NEXT_80B_A3B
             | CCD.ZAI_GLM_4_7
             | CCD.ZAI_GLM_4_7_FLASH
             | CCD.ZAI_GLM_5
@@ -152,12 +162,40 @@ async def get_bedrock_adapter(
             return await converse_adapter.create(
                 tools_support=ToolsSupport.ALWAYS,
             )
-        case CCD.MOONSHOTAI_KIMI_K2_5 | CCD.NVIDIA_NEMOTRON_NANO_12B_V2:
+        case (
+            CCD.MISTRAL_LARGE_3_675B
+            | CCD.MISTRAL_MINISTRAL_3_3B
+            | CCD.MISTRAL_MINISTRAL_3_8B
+            | CCD.MISTRAL_MINISTRAL_3_14B
+            | CCD.MOONSHOTAI_KIMI_K2_5
+            | CCD.MOONSHOTAI_KIMI_K3
+            | CCD.MOONSHOTAI_KIMI_K3_1
+            | CCD.NVIDIA_NEMOTRON_NANO_12B_V2
+            | CCD.QWEN_QWEN3_VL_235B_A22B
+            | CCD.XAI_GROK_4_6
+            | CCD.XAI_GROK_4_7
+        ):
             return await converse_adapter.create(
                 tools_support=ToolsSupport.ALWAYS,
                 supported_image_types=ConverseImageType.all(),
             )
-        case CCD.META_LLAMA3_8B_INSTRUCT_V1 | CCD.META_LLAMA3_70B_INSTRUCT_V1:
+        case CCD.MISTRAL_PIXTRAL_LARGE_2502_V1:
+            return await converse_adapter.create(
+                tools_support=ToolsSupport.NON_STREAMING_ONLY,
+                supported_image_types=ConverseImageType.all(),
+                supported_document_types=ConverseDocumentType.all(),
+            )
+        case (
+            CCD.META_LLAMA3_8B_INSTRUCT_V1
+            | CCD.META_LLAMA3_70B_INSTRUCT_V1
+            # Magistral returns tool calls as plain text: "[TOOL_CALLS]name{...}"
+            | CCD.MISTRAL_MAGISTRAL_SMALL_2509
+            # Palmyra Vision fails on tools:
+            # > "auto" tool choice requires --enable-auto-tool-choice and --tool-call-parser to be set
+            # and on system messages:
+            # > Conversation roles must alternate user/assistant/user/assistant/...
+            | CCD.WRITER_PALMYRA_VISION_7B
+        ):
             return await converse_adapter.create(
                 supported_image_types=ConverseImageType.all(),
             )
@@ -172,6 +210,10 @@ async def get_bedrock_adapter(
             CCD.META_LLAMA3_1_70B_INSTRUCT_V1
             | CCD.META_LLAMA3_1_405B_INSTRUCT_V1
             | CCD.META_LLAMA3_3_70B_INSTRUCT_V1
+            | CCD.MISTRAL_SMALL_2402_V1
+            # Qwen3 32B corrupts tool call arguments in streaming mode
+            # by occasionally dropping their leading characters: 'location": "London"}'
+            | CCD.QWEN_QWEN3_32B
         ):
             return await converse_adapter.create(
                 tools_support=ToolsSupport.NON_STREAMING_ONLY,
