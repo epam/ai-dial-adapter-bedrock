@@ -87,6 +87,8 @@ Note that a model supports `/truncate_prompt` endpoint if and only if it support
 |Anthropic|Claude 5.5 Haiku|anthropic.claude-haiku-5-5|(text/image/document)-to-text|mantle: 🟢 \| legacy: 🟡|mantle: 🟢 \| legacy: 🟡|✅|✅|Anthropic SDK/Converse API|
 |Anthropic|Claude 5 Opus|anthropic.claude-opus-5|(text/image/document)-to-text|mantle: 🟢 \| legacy: 🟡|mantle: 🟢 \| legacy: 🟡|✅|✅|Anthropic SDK/Converse API|
 |Anthropic|Claude 5 Sonnet|anthropic.claude-sonnet-5|(text/image/document)-to-text|mantle: 🟢 \| legacy: 🟡|mantle: 🟢 \| legacy: 🟡|✅|✅|Anthropic SDK/Converse API|
+|Anthropic|Claude 5.2 Fable|anthropic.claude-fable-5-2|(text/image/document)-to-text|🟡|🟡|✅|✅|Anthropic SDK/Converse API|
+|Anthropic|Claude 5.1 Fable|anthropic.claude-fable-5-1|(text/image/document)-to-text|🟡|🟡|✅|✅|Anthropic SDK/Converse API|
 |Anthropic|Claude 5 Fable|anthropic.claude-fable-5|(text/image/document)-to-text|mantle: 🟢 \| legacy: 🟡|mantle: 🟢 \| legacy: 🟡|✅|✅|Anthropic SDK/Converse API|
 |Anthropic|Claude 4.8 Opus|anthropic.claude-opus-4-8|(text/image/document)-to-text|mantle: 🟢 \| legacy: 🟡|mantle: 🟢 \| legacy: 🟡|✅|✅|Anthropic SDK/Converse API|
 |Anthropic|Claude 4.7 Opus|anthropic.claude-opus-4-7|(text/image/document)-to-text|mantle: 🟢 \| legacy: 🟡|mantle: 🟢 \| legacy: 🟡|✅|✅|Anthropic SDK/Converse API|
@@ -110,6 +112,16 @@ Note that a model supports `/truncate_prompt` endpoint if and only if it support
 |MiniMax|MiniMax M2.5|minimax.minimax-m2.5|text-to-text|🟡|🟡|✅|✅|Converse API|
 |MiniMax|MiniMax M2.1|minimax.minimax-m2.1|text-to-text|🟡|🟡|✅|✅|Converse API|
 |Mistral AI|Devstral 2 123B|mistral.devstral-2-123b|text-to-text|🟡|🟡|✅|✅|Converse API|
+|Mistral AI|Mistral Large 3 675B|mistral.mistral-large-3-675b-instruct|(text/image)-to-text|🟡|🟡|✅|✅|Converse API|
+|Mistral AI|Mistral Large (24.02)|mistral.mistral-large-2402-v1:0|text-to-text|🟡|🟡|✅|✅|Converse API|
+|Mistral AI|Mistral Small (24.02)|mistral.mistral-small-2402-v1:0|text-to-text|🟡|🟡|✅|✅|Converse API|
+|Mistral AI|Pixtral Large (25.02)|mistral.pixtral-large-2502-v1:0|(text/image)-to-text|🟡|🟡|✅|✅|Converse API|
+|Mistral AI|Magistral Small (25.09)|mistral.magistral-small-2509|(text/image)-to-text|🟡|🟡|✅|✅|Converse API|
+|Mistral AI|Ministral 3 14B|mistral.ministral-3-14b-instruct|(text/image)-to-text|🟡|🟡|✅|✅|Converse API|
+|Mistral AI|Ministral 3 8B|mistral.ministral-3-8b-instruct|(text/image)-to-text|🟡|🟡|✅|✅|Converse API|
+|Mistral AI|Ministral 3 3B|mistral.ministral-3-3b-instruct|(text/image)-to-text|🟡|🟡|✅|✅|Converse API|
+|Moonshot AI|Kimi K3.1|moonshotai.kimi-k3.1|(text/image)-to-text|🟡|🟡|✅|✅|Converse API|
+|Moonshot AI|Kimi K3|moonshotai.kimi-k3|(text/image)-to-text|🟡|🟡|✅|✅|Converse API|
 |Moonshot AI|Kimi K2.5|moonshotai.kimi-k2.5|(text/image)-to-text|🟡|🟡|✅|✅|Converse API|
 |NVIDIA|Nemotron Super 3 120B|nvidia.nemotron-super-3-120b|text-to-text|🟡|🟡|✅|✅|Converse API|
 |NVIDIA|Nemotron Nano 3 30B|nvidia.nemotron-nano-3-30b|text-to-text|🟡|🟡|✅|✅|Converse API|
@@ -119,6 +131,14 @@ Note that a model supports `/truncate_prompt` endpoint if and only if it support
 |OpenAI|GPT OSS 20B|openai.gpt-oss-20b-1:0|text-to-text|🟡|🟡|✅|✅|Converse API|
 |OpenAI|GPT OSS Safeguard 120B|openai.gpt-oss-safeguard-120b|text-to-text|🟡|🟡|✅|✅|Converse API|
 |OpenAI|GPT OSS Safeguard 20B|openai.gpt-oss-safeguard-20b|text-to-text|🟡|🟡|✅|✅|Converse API|
+|Qwen|Qwen3 VL 235B A22B|qwen.qwen3-vl-235b-a22b|(text/image)-to-text|🟡|🟡|✅|✅|Converse API|
+|Qwen|Qwen3 Next 80B A3B|qwen.qwen3-next-80b-a3b|text-to-text|🟡|🟡|✅|✅|Converse API|
+|Qwen|Qwen3 235B A22B 2507|qwen.qwen3-235b-a22b-2507-v1:0|text-to-text|🟡|🟡|✅|✅|Converse API|
+|Qwen|Qwen3 32B|qwen.qwen3-32b-v1:0|text-to-text|🟡|🟡|✅|✅|Converse API|
+|Qwen|Qwen3 Coder Next|qwen.qwen3-coder-next|text-to-text|🟡|🟡|✅|✅|Converse API|
+|Writer|Palmyra Vision 7B|writer.palmyra-vision-7b|(text/image)-to-text|🟡|🟡|✅|✅|Converse API|
+|xAI|Grok 4.7|xai.grok-4.7|(text/image)-to-text|🟡|🟡|✅|✅|Converse API|
+|xAI|Grok 4.6|xai.grok-4.6|(text/image)-to-text|🟡|🟡|✅|✅|Converse API|
 |Z.ai|GLM 5|zai.glm-5|text-to-text|🟡|🟡|✅|✅|Converse API|
 |Z.ai|GLM 4.7|zai.glm-4.7|text-to-text|🟡|🟡|✅|✅|Converse API|
 |Z.ai|GLM 4.7 Flash|zai.glm-4.7-flash|text-to-text|🟡|🟡|✅|✅|Converse API|
@@ -137,6 +157,7 @@ Note that a model supports `/truncate_prompt` endpoint if and only if it support
 |Stability AI|Stable Diffusion 3.5 Large|stability.sd3-5-large-v1:0|(text/image)-to-image|❌|🟡|❌|✅|Bedrock API|
 |Stability AI|Stable Image Ultra 1.0|stability.stable-image-ultra-v1:1|text-to-image|❌|🟡|❌|✅|Bedrock API|
 |Stability AI|Stable Image Core 1.0|stability.stable-image-core-v1:1|text-to-image|❌|🟡|❌|✅|Bedrock API|
+|Amazon|Nova 2 Lite|amazon.nova-2-lite-v1:0|(text/image/document)-to-text|🟡|🟡|✅|✅|Converse API|
 |Amazon|Nova Pro|amazon.nova-pro-v1:0|(text/image/document)-to-text|🟡|🟡|✅|✅|Converse API|
 |Amazon|Nova Lite|amazon.nova-lite-v1:0|(text/image/document)-to-text|🟡|🟡|✅|✅|Converse API|
 |Amazon|Nova Micro|amazon.nova-micro-v1:0|text-to-text|🟡|🟡|❌|✅|Converse API|

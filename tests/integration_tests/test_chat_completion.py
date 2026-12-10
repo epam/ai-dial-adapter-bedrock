@@ -109,6 +109,28 @@ _DEPLOYMENT_TO_REGION: Mapping[Deployment, str] = {
     D.ZAI_GLM_4_7: _EAST_1,
     D.ZAI_GLM_4_7_FLASH: _EAST_1,
     D.ZAI_GLM_5: _EAST_1,
+    D.AMAZON_NOVA_2_LITE.GLOBAL: _EAST_1,
+    D.ANTHROPIC_CLAUDE_V5_1_FABLE.GLOBAL: _EAST_1,
+    D.ANTHROPIC_CLAUDE_V5_2_FABLE.GLOBAL: _EAST_1,
+    D.MISTRAL_MAGISTRAL_SMALL_2509: _EAST_1,
+    D.MISTRAL_MINISTRAL_3_3B: _EAST_1,
+    D.MISTRAL_MINISTRAL_3_8B: _EAST_1,
+    D.MISTRAL_MINISTRAL_3_14B: _EAST_1,
+    D.MISTRAL_LARGE_2402_V1: _EAST_1,
+    D.MISTRAL_LARGE_3_675B: _EAST_1,
+    D.MISTRAL_SMALL_2402_V1: _EAST_1,
+    D.MISTRAL_PIXTRAL_LARGE_2502_V1.US: _EAST_1,
+    D.MOONSHOTAI_KIMI_K3.GLOBAL: _EAST_1,
+    D.MOONSHOTAI_KIMI_K3_1.GLOBAL: _EAST_1,
+    D.QWEN_QWEN3_CODER_NEXT: _EAST_1,
+    D.QWEN_QWEN3_32B: _EAST_1,
+    # Qwen3 235B A22B 2507 is unavailable in us-east-1
+    D.QWEN_QWEN3_235B_A22B_2507: _WEST,
+    D.QWEN_QWEN3_NEXT_80B_A3B: _EAST_1,
+    D.QWEN_QWEN3_VL_235B_A22B: _EAST_1,
+    D.WRITER_PALMYRA_VISION_7B: _EAST_1,
+    D.XAI_GROK_4_6.GLOBAL: _EAST_1,
+    D.XAI_GROK_4_7.GLOBAL: _EAST_1,
 }
 
 
@@ -196,6 +218,8 @@ def is_claude(deployment: D) -> bool:
         D.ANTHROPIC_CLAUDE_V5_SONNET,
         D.ANTHROPIC_CLAUDE_V5_OPUS,
         D.ANTHROPIC_CLAUDE_V5_FABLE,
+        D.ANTHROPIC_CLAUDE_V5_1_FABLE,
+        D.ANTHROPIC_CLAUDE_V5_2_FABLE,
         D.ANTHROPIC_CLAUDE_V5_5_HAIKU,
         D.ANTHROPIC_CLAUDE_V5_5_OPUS,
         D.ANTHROPIC_CLAUDE_V5_5_SONNET,
@@ -211,6 +235,19 @@ def is_vision_model(deployment: D) -> bool:
         D.AMAZON_NOVA_PRO,
         D.AMAZON_NOVA_LITE,
         D.MOONSHOTAI_KIMI_K2_5,
+        D.AMAZON_NOVA_2_LITE,
+        D.MISTRAL_MAGISTRAL_SMALL_2509,
+        D.MISTRAL_MINISTRAL_3_3B,
+        D.MISTRAL_MINISTRAL_3_8B,
+        D.MISTRAL_MINISTRAL_3_14B,
+        D.MISTRAL_LARGE_3_675B,
+        D.MISTRAL_PIXTRAL_LARGE_2502_V1,
+        D.MOONSHOTAI_KIMI_K3,
+        D.MOONSHOTAI_KIMI_K3_1,
+        D.QWEN_QWEN3_VL_235B_A22B,
+        D.WRITER_PALMYRA_VISION_7B,
+        D.XAI_GROK_4_6,
+        D.XAI_GROK_4_7,
         # Nemotron Nano 12B accepts images, but it's too unstable in describing them
         # D.NVIDIA_NEMOTRON_NANO_12B_V2,
     ] or (
@@ -279,8 +316,20 @@ def is_kimi(deployment: D) -> bool:
     return "moonshotai.kimi" in deployment.value
 
 
-def is_devstral(deployment: D) -> bool:
-    return "mistral.devstral" in deployment.value
+def is_mistral(deployment: D) -> bool:
+    return "mistral." in deployment.value
+
+
+def is_grok(deployment: D) -> bool:
+    return "xai.grok" in deployment.value
+
+
+def is_qwen(deployment: D) -> bool:
+    return "qwen." in deployment.value
+
+
+def is_palmyra(deployment: D) -> bool:
+    return "writer.palmyra" in deployment.value
 
 
 def supports_tools(deployment: D) -> bool:
@@ -313,6 +362,28 @@ def supports_tools(deployment: D) -> bool:
         D.ZAI_GLM_4_7,
         D.ZAI_GLM_4_7_FLASH,
         D.ZAI_GLM_5,
+        D.AMAZON_NOVA_2_LITE,
+        D.MISTRAL_MINISTRAL_3_3B,
+        D.MISTRAL_MINISTRAL_3_8B,
+        D.MISTRAL_MINISTRAL_3_14B,
+        D.MISTRAL_LARGE_2402_V1,
+        D.MISTRAL_LARGE_3_675B,
+        D.MISTRAL_SMALL_2402_V1,
+        D.MISTRAL_PIXTRAL_LARGE_2502_V1,
+        D.MOONSHOTAI_KIMI_K3,
+        D.MOONSHOTAI_KIMI_K3_1,
+        D.QWEN_QWEN3_CODER_NEXT,
+        D.QWEN_QWEN3_32B,
+        D.QWEN_QWEN3_235B_A22B_2507,
+        D.QWEN_QWEN3_NEXT_80B_A3B,
+        D.QWEN_QWEN3_VL_235B_A22B,
+        D.XAI_GROK_4_6,
+        D.XAI_GROK_4_7,
+        # Magistral Small and Palmyra Vision are supposed to support tools,
+        # but Magistral returns tool calls as plain text,
+        # and Palmyra Vision rejects tool definitions.
+        # D.MISTRAL_MAGISTRAL_SMALL_2509,
+        # D.WRITER_PALMYRA_VISION_7B,
         # DeepSeek via Converse API doesn't support tools even though
         # tool support is claimed in the official documentation:
         # https://api-docs.deepseek.com/guides/function_calling
@@ -323,6 +394,25 @@ def supports_tools(deployment: D) -> bool:
         D.COHERE_COMMAND_R_V1,
         D.COHERE_COMMAND_R_PLUS_V1,
     ]
+
+
+def rejects_streaming_tool_use(deployment: D) -> bool:
+    # These models are supposed to support tools in streaming mode,
+    # but reject them with:
+    # > This model doesn't support tool use in streaming mode.
+    return deployment in [
+        D.MISTRAL_LARGE_2402_V1,
+        D.MISTRAL_SMALL_2402_V1,
+        D.MISTRAL_PIXTRAL_LARGE_2502_V1,
+    ]
+
+
+def supports_streaming_tool_use(deployment: D) -> bool:
+    # Qwen3 32B occasionally corrupts tool call arguments in streaming mode.
+    return (
+        not rejects_streaming_tool_use(deployment)
+        and deployment != D.QWEN_QWEN3_32B
+    )
 
 
 def is_stable_with_vacuous_tool_definition(deployment: D) -> bool:
@@ -342,12 +432,17 @@ _vacuous_tool_definition_deployments = select(
 
 
 def supports_forced_tool_choice(deployment: D) -> bool:
-    # Opus 5.5 and Sonnet 5.5 reject `tool_choice` of type `any` and `tool`
+    # Opus 5.5, Sonnet 5.5, Fable 5.1 and Fable 5.2 reject `tool_choice` of type `any` and `tool`
     return (
         supports_tools(deployment)
         and is_claude(deployment)
         and deployment
-        not in [D.ANTHROPIC_CLAUDE_V5_5_OPUS, D.ANTHROPIC_CLAUDE_V5_5_SONNET]
+        not in [
+            D.ANTHROPIC_CLAUDE_V5_5_OPUS,
+            D.ANTHROPIC_CLAUDE_V5_5_SONNET,
+            D.ANTHROPIC_CLAUDE_V5_1_FABLE,
+            D.ANTHROPIC_CLAUDE_V5_2_FABLE,
+        ]
     )
 
 
@@ -386,6 +481,8 @@ def supports_document_understanding(deployment: D) -> bool:
         D.ANTHROPIC_CLAUDE_V4_6_SONNET,
         D.ANTHROPIC_CLAUDE_V5_SONNET,
         D.ANTHROPIC_CLAUDE_V5_FABLE,
+        D.ANTHROPIC_CLAUDE_V5_1_FABLE,
+        D.ANTHROPIC_CLAUDE_V5_2_FABLE,
         D.ANTHROPIC_CLAUDE_V5_5_HAIKU,
         D.ANTHROPIC_CLAUDE_V5_5_OPUS,
         D.ANTHROPIC_CLAUDE_V5_5_SONNET,
@@ -413,6 +510,8 @@ def supports_json_object_response_format(deployment: D) -> bool:
         D.ANTHROPIC_CLAUDE_V4_5_HAIKU,
         D.ANTHROPIC_CLAUDE_V4_5_SONNET,
         D.ANTHROPIC_CLAUDE_V4_6_SONNET,
+        D.ANTHROPIC_CLAUDE_V5_1_FABLE,
+        D.ANTHROPIC_CLAUDE_V5_2_FABLE,
         D.ANTHROPIC_CLAUDE_V5_5_HAIKU,
         D.ANTHROPIC_CLAUDE_V5_5_OPUS,
         D.ANTHROPIC_CLAUDE_V5_5_SONNET,
@@ -425,6 +524,8 @@ def supports_json_schema_response_format(deployment: D) -> bool:
         D.ANTHROPIC_CLAUDE_V4_6_OPUS,
         D.ANTHROPIC_CLAUDE_V4_5_SONNET,
         D.ANTHROPIC_CLAUDE_V4_6_SONNET,
+        D.ANTHROPIC_CLAUDE_V5_1_FABLE,
+        D.ANTHROPIC_CLAUDE_V5_2_FABLE,
         D.ANTHROPIC_CLAUDE_V5_5_HAIKU,
         D.ANTHROPIC_CLAUDE_V5_5_OPUS,
         D.ANTHROPIC_CLAUDE_V5_5_SONNET,
@@ -448,6 +549,21 @@ def supports_stop_sequence(deployment: D) -> bool:
         D.ZAI_GLM_4_7,
         D.ZAI_GLM_4_7_FLASH,
         D.ZAI_GLM_5,
+        D.MISTRAL_MAGISTRAL_SMALL_2509,
+        D.MISTRAL_MINISTRAL_3_3B,
+        D.MISTRAL_MINISTRAL_3_8B,
+        D.MISTRAL_MINISTRAL_3_14B,
+        D.MISTRAL_LARGE_3_675B,
+        D.MOONSHOTAI_KIMI_K3,
+        D.MOONSHOTAI_KIMI_K3_1,
+        D.QWEN_QWEN3_CODER_NEXT,
+        D.QWEN_QWEN3_32B,
+        D.QWEN_QWEN3_235B_A22B_2507,
+        D.QWEN_QWEN3_NEXT_80B_A3B,
+        D.QWEN_QWEN3_VL_235B_A22B,
+        D.WRITER_PALMYRA_VISION_7B,
+        D.XAI_GROK_4_6,
+        D.XAI_GROK_4_7,
     ]
 
 
@@ -456,6 +572,8 @@ def is_claude_5(deployment: D) -> bool:
         D.ANTHROPIC_CLAUDE_V5_OPUS,
         D.ANTHROPIC_CLAUDE_V5_SONNET,
         D.ANTHROPIC_CLAUDE_V5_FABLE,
+        D.ANTHROPIC_CLAUDE_V5_1_FABLE,
+        D.ANTHROPIC_CLAUDE_V5_2_FABLE,
         D.ANTHROPIC_CLAUDE_V5_5_HAIKU,
         D.ANTHROPIC_CLAUDE_V5_5_OPUS,
         D.ANTHROPIC_CLAUDE_V5_5_SONNET,
@@ -470,8 +588,51 @@ def is_reasoning_model(deployment: D) -> bool:
         or is_minimax(deployment)
         or is_claude_5(deployment)
         or is_gpt_oss(deployment)
-        or deployment == D.NVIDIA_NEMOTRON_NANO_9B_V2
+        or is_grok(deployment)
+        or deployment
+        in [
+            D.NVIDIA_NEMOTRON_NANO_9B_V2,
+            D.MOONSHOTAI_KIMI_K3,
+            D.MOONSHOTAI_KIMI_K3_1,
+        ]
     )
+
+
+def is_verbose_model(deployment: D) -> bool:
+    # The models that ignore the instruction to reply with a single number
+    # and need more tokens to reach the answer.
+    return deployment in [D.MISTRAL_SMALL_2402_V1, D.MISTRAL_LARGE_2402_V1]
+
+
+def min_max_tokens(deployment: D) -> int:
+    # Kimi K3 and Grok reject small values of `max_tokens`:
+    # > Invalid 'max_output_tokens': integer below minimum value. Expected a value >= 16
+    if is_grok(deployment) or deployment in [
+        D.MOONSHOTAI_KIMI_K3,
+        D.MOONSHOTAI_KIMI_K3_1,
+    ]:
+        return 16
+    return 1
+
+
+def supports_finish_reason_length(deployment: D) -> bool:
+    # Nova 2 Lite reports 2 completion tokens when `max_tokens=1`.
+    # Pixtral Large reports `end_turn` stop reason when `max_tokens=1` in non-streaming mode.
+    return min_max_tokens(deployment) == 1 and deployment not in [
+        D.AMAZON_NOVA_2_LITE,
+        D.MISTRAL_PIXTRAL_LARGE_2502_V1,
+    ]
+
+
+_SYSTEM_MESSAGE_NOT_SUPPORTED = ExpectedException(
+    type=BadRequestError,
+    message="Conversation roles must alternate user/assistant",
+    status_code=400,
+)
+
+
+def supports_system_message(deployment: D) -> bool:
+    return not is_palmyra(deployment)
 
 
 @dataclass
@@ -631,11 +792,21 @@ Chat = Callable[..., Awaitable[ChatCompletionResult]]
 
 @pytest.fixture
 def chat(
-    optimized_latency: bool, openai_client: AsyncAzureOpenAI, stream: bool
+    deployment: Deployment,
+    optimized_latency: bool,
+    openai_client: AsyncAzureOpenAI,
+    stream: bool,
 ):
     async def _inner(
         **kwargs: Unpack[ChatCompletionArgs],
     ) -> ChatCompletionResult:
+        if (
+            stream
+            and (kwargs.get("tools") or kwargs.get("functions"))
+            and not supports_streaming_tool_use(deployment.origin)
+        ):
+            pytest.skip("The model doesn't support tools in streaming mode")
+
         kwargs["configuration"] = kwargs.get("configuration") or {}
         if optimized_latency:
             kwargs["configuration"]["performanceConfig"] = {
@@ -674,6 +845,11 @@ async def test_legacy_models(chat: Chat):
 
 @_deployment_spec(deployments)
 async def test_dialog_recall(deployment: Deployment, chat: Chat):
+    if deployment.origin == D.AMAZON_NOVA_2_LITE:
+        pytest.skip(
+            "Nova 2 Lite refuses to recall the city referring to the privacy of geolocation data"
+        )
+
     response = await chat(
         messages=[
             user("Remember Paris city. Just say hello"),
@@ -691,7 +867,9 @@ async def test_dialog_recall(deployment: Deployment, chat: Chat):
 async def test_model_field(
     deployment: Deployment, bedrock_client_type: str | None, chat: Chat
 ):
-    response = await chat(messages=[user("test")], max_tokens=1)
+    response = await chat(
+        messages=[user("test")], max_tokens=min_max_tokens(deployment.origin)
+    )
     assert (
         _request_deployment_id(deployment, bedrock_client_type)
         == response.response.model
@@ -719,7 +897,12 @@ async def test_text_content_parts_in_assistant_message(
             ),
             user("compute (11+22). Reply with a single number."),
         ],
-        max_tokens=10 if not is_reasoning_model(deployment.origin) else 512,
+        max_tokens=10
+        if not (
+            is_reasoning_model(deployment.origin)
+            or is_verbose_model(deployment.origin)
+        )
+        else 512,
     )
     assert "33" in response.content
 
@@ -732,10 +915,20 @@ async def test_empty_system_message(chat: Chat):
 
 @_deployment_spec(deployments)
 async def test_multiple_candidates(deployment: Deployment, chat: Chat):
+    if deployment.origin == D.MISTRAL_MINISTRAL_3_3B:
+        pytest.skip(
+            "Ministral 3B is too unstable: it often replies that 2+7=10"
+        )
+
     response = await chat(
         # It could take hundreds of tokens for a reasoning model
         # to come up with an answer to a simple question like this.
-        max_tokens=10 if not is_reasoning_model(deployment.origin) else 1024,
+        max_tokens=10
+        if not (
+            is_reasoning_model(deployment.origin)
+            or is_verbose_model(deployment.origin)
+        )
+        else 1024,
         n=5,
         messages=[user("2+7=?. Reply with a single number")],
     )
@@ -804,14 +997,20 @@ async def test_empty_user_message(
         or is_nemotron(origin)
         or is_glm(origin)
         or is_kimi(origin)
-        or is_devstral(origin)
+        or is_mistral(origin)
+        or is_grok(origin)
+        or is_qwen(origin)
+        or is_palmyra(origin)
     ):
         message = converse_api_error_message
     else:
         message = None
 
     async def _run():
-        await chat(max_tokens=1, messages=[user("" if is_empty else " ")])
+        await chat(
+            max_tokens=min_max_tokens(origin),
+            messages=[user("" if is_empty else " ")],
+        )
 
     if message is not None:
         async with expected_exception(
@@ -855,7 +1054,12 @@ async def test_vision_two_turns(
         ai("5"),
         user_message,
     ]
-    await _run_test_vision(deployment, chat, messages, DOG_PICTURE_CONTENT)
+    expected = (
+        DOG_PICTURE_CONTENT
+        if supports_system_message(deployment.origin)
+        else _SYSTEM_MESSAGE_NOT_SUPPORTED
+    )
+    await _run_test_vision(deployment, chat, messages, expected)
 
 
 @_deployment_spec(vision_deployments_not_llama3_2_90b)
@@ -864,7 +1068,12 @@ async def test_vision_single_turn_with_system(
 ):
     user_message = create_message_with_image(None, DOG_PICTURE)
     messages = [sys("describe the image"), user_message]
-    await _run_test_vision(deployment, chat, messages, DOG_PICTURE_CONTENT)
+    expected = (
+        DOG_PICTURE_CONTENT
+        if supports_system_message(deployment.origin)
+        else _SYSTEM_MESSAGE_NOT_SUPPORTED
+    )
+    await _run_test_vision(deployment, chat, messages, expected)
 
 
 async def _run_test_vision(
@@ -886,7 +1095,7 @@ async def _run_test_vision(
         assert any(s in response.content.lower() for s in substrings)
 
 
-@_deployment_spec(deployments)
+@_deployment_spec(select(pred(supports_finish_reason_length), deployments))
 async def test_finish_reason_length(chat: Chat):
     response = await chat(
         max_tokens=1,
@@ -1030,10 +1239,16 @@ async def test_forced_tool_choice(chat: Chat):
 
 @_deployment_spec(select(pred(supports_tools), deployments))
 async def test_tool_calls_without_tool_definitions(
-    deployment: D, optimized_latency: bool, chat: Chat
+    deployment: D, optimized_latency: bool, stream: bool, chat: Chat
 ):
     origin = deployment.origin
-    if origin == D.ANTHROPIC_CLAUDE_V3_SONNET:
+    if stream and rejects_streaming_tool_use(origin):
+        exc = ExpectedException(
+            type=BadRequestError,
+            message="This model doesn't support tool use in streaming mode",
+            status_code=400,
+        )
+    elif origin == D.ANTHROPIC_CLAUDE_V3_SONNET:
         exc = ExpectedException(
             type=BadRequestError,
             message="Requests which include `tool_use` or `tool_result` blocks must define tools.",
@@ -1361,9 +1576,9 @@ class TestDocumentUnderstanding:
 
 
 @_deployment_spec(deployments)
-async def test_max_prompt_tokens(chat: Chat):
+async def test_max_prompt_tokens(deployment: Deployment, chat: Chat):
     response = await chat(
-        max_tokens=1,
+        max_tokens=min_max_tokens(deployment.origin),
         messages=[user("test")],
         extra_body={"max_prompt_tokens": 200},
     )

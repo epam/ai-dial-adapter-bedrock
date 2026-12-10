@@ -38,6 +38,8 @@ def _supports_thinking(deployment: ClaudeDeployment) -> bool:
         D.ANTHROPIC_CLAUDE_V4_8_OPUS,
         D.ANTHROPIC_CLAUDE_V5_OPUS,
         D.ANTHROPIC_CLAUDE_V5_FABLE,
+        D.ANTHROPIC_CLAUDE_V5_1_FABLE,
+        D.ANTHROPIC_CLAUDE_V5_2_FABLE,
         D.ANTHROPIC_CLAUDE_V5_5_HAIKU,
         D.ANTHROPIC_CLAUDE_V5_5_OPUS,
         D.ANTHROPIC_CLAUDE_V5_5_SONNET,
@@ -61,6 +63,8 @@ def _supports_documents(deployment: ClaudeDeployment) -> bool:
         D.ANTHROPIC_CLAUDE_V4_8_OPUS,
         D.ANTHROPIC_CLAUDE_V5_OPUS,
         D.ANTHROPIC_CLAUDE_V5_FABLE,
+        D.ANTHROPIC_CLAUDE_V5_1_FABLE,
+        D.ANTHROPIC_CLAUDE_V5_2_FABLE,
         D.ANTHROPIC_CLAUDE_V5_5_HAIKU,
         D.ANTHROPIC_CLAUDE_V5_5_OPUS,
         D.ANTHROPIC_CLAUDE_V5_5_SONNET,
@@ -120,6 +124,8 @@ class _Tokenizer(ApproximateTokenizer):
                 case (
                     D.ANTHROPIC_CLAUDE_V5_OPUS
                     | D.ANTHROPIC_CLAUDE_V5_FABLE
+                    | D.ANTHROPIC_CLAUDE_V5_1_FABLE
+                    | D.ANTHROPIC_CLAUDE_V5_2_FABLE
                     | D.ANTHROPIC_CLAUDE_V5_5_HAIKU
                     | D.ANTHROPIC_CLAUDE_V5_5_OPUS
                     | D.ANTHROPIC_CLAUDE_V5_5_SONNET

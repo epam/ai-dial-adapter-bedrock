@@ -10,6 +10,7 @@ class ChatCompletionDeployment(RegionInferenceDeployment):
     AMAZON_NOVA_PRO = "amazon.nova-pro-v1:0"
     AMAZON_NOVA_LITE = "amazon.nova-lite-v1:0"
     AMAZON_NOVA_MICRO = "amazon.nova-micro-v1:0"
+    AMAZON_NOVA_2_LITE = "amazon.nova-2-lite-v1:0"
 
     AI21_JAMBA_1_5_LARGE_V1 = "ai21.jamba-1-5-large-v1:0"
     AI21_JAMBA_1_5_MINI_V1 = "ai21.jamba-1-5-mini-v1:0"
@@ -36,6 +37,8 @@ class ChatCompletionDeployment(RegionInferenceDeployment):
     ANTHROPIC_CLAUDE_V4_8_OPUS = "anthropic.claude-opus-4-8"
     ANTHROPIC_CLAUDE_V5_OPUS = "anthropic.claude-opus-5"
     ANTHROPIC_CLAUDE_V5_FABLE = "anthropic.claude-fable-5"
+    ANTHROPIC_CLAUDE_V5_1_FABLE = "anthropic.claude-fable-5-1"
+    ANTHROPIC_CLAUDE_V5_2_FABLE = "anthropic.claude-fable-5-2"
     ANTHROPIC_CLAUDE_V5_5_HAIKU = "anthropic.claude-haiku-5-5"
     ANTHROPIC_CLAUDE_V5_5_OPUS = "anthropic.claude-opus-5-5"
     ANTHROPIC_CLAUDE_V5_5_SONNET = "anthropic.claude-sonnet-5-5"
@@ -70,8 +73,18 @@ class ChatCompletionDeployment(RegionInferenceDeployment):
     MINIMAX_M25 = "minimax.minimax-m2.5"
 
     MISTRAL_DEVSTRAL_2_123B = "mistral.devstral-2-123b"
+    MISTRAL_MAGISTRAL_SMALL_2509 = "mistral.magistral-small-2509"
+    MISTRAL_MINISTRAL_3_3B = "mistral.ministral-3-3b-instruct"
+    MISTRAL_MINISTRAL_3_8B = "mistral.ministral-3-8b-instruct"
+    MISTRAL_MINISTRAL_3_14B = "mistral.ministral-3-14b-instruct"
+    MISTRAL_LARGE_2402_V1 = "mistral.mistral-large-2402-v1:0"
+    MISTRAL_LARGE_3_675B = "mistral.mistral-large-3-675b-instruct"
+    MISTRAL_SMALL_2402_V1 = "mistral.mistral-small-2402-v1:0"
+    MISTRAL_PIXTRAL_LARGE_2502_V1 = "mistral.pixtral-large-2502-v1:0"
 
     MOONSHOTAI_KIMI_K2_5 = "moonshotai.kimi-k2.5"
+    MOONSHOTAI_KIMI_K3 = "moonshotai.kimi-k3"
+    MOONSHOTAI_KIMI_K3_1 = "moonshotai.kimi-k3.1"
 
     NVIDIA_NEMOTRON_NANO_9B_V2 = "nvidia.nemotron-nano-9b-v2"
     NVIDIA_NEMOTRON_NANO_12B_V2 = "nvidia.nemotron-nano-12b-v2"
@@ -82,6 +95,17 @@ class ChatCompletionDeployment(RegionInferenceDeployment):
     OPENAI_GPT_OSS_120B = "openai.gpt-oss-120b-1:0"
     OPENAI_GPT_OSS_SAFEGUARD_20B = "openai.gpt-oss-safeguard-20b"
     OPENAI_GPT_OSS_SAFEGUARD_120B = "openai.gpt-oss-safeguard-120b"
+
+    QWEN_QWEN3_32B = "qwen.qwen3-32b-v1:0"
+    QWEN_QWEN3_235B_A22B_2507 = "qwen.qwen3-235b-a22b-2507-v1:0"
+    QWEN_QWEN3_CODER_NEXT = "qwen.qwen3-coder-next"
+    QWEN_QWEN3_NEXT_80B_A3B = "qwen.qwen3-next-80b-a3b"
+    QWEN_QWEN3_VL_235B_A22B = "qwen.qwen3-vl-235b-a22b"
+
+    WRITER_PALMYRA_VISION_7B = "writer.palmyra-vision-7b"
+
+    XAI_GROK_4_6 = "xai.grok-4.6"
+    XAI_GROK_4_7 = "xai.grok-4.7"
 
     ZAI_GLM_4_7 = "zai.glm-4.7"
     ZAI_GLM_4_7_FLASH = "zai.glm-4.7-flash"
@@ -109,6 +133,8 @@ ClaudeDeployment = Literal[
     ChatCompletionDeployment.ANTHROPIC_CLAUDE_V4_8_OPUS,
     ChatCompletionDeployment.ANTHROPIC_CLAUDE_V5_OPUS,
     ChatCompletionDeployment.ANTHROPIC_CLAUDE_V5_FABLE,
+    ChatCompletionDeployment.ANTHROPIC_CLAUDE_V5_1_FABLE,
+    ChatCompletionDeployment.ANTHROPIC_CLAUDE_V5_2_FABLE,
     ChatCompletionDeployment.ANTHROPIC_CLAUDE_V5_5_HAIKU,
     ChatCompletionDeployment.ANTHROPIC_CLAUDE_V5_5_OPUS,
     ChatCompletionDeployment.ANTHROPIC_CLAUDE_V5_5_SONNET,

@@ -11,7 +11,8 @@ DOG_PICTURE = Resource(
     type="image/png", data=Path("tests/assets/image1.png").read_bytes()
 )
 
-DOG_PICTURE_CONTENT = ["dog"]
+# The picture shows a Samoyed puppy
+DOG_PICTURE_CONTENT = ["dog", "pup", "samoyed"]
 
 PDF_DOCUMENT_RESOURCE = Resource(
     type="application/pdf", data=Path("tests/assets/doc.pdf").read_bytes()

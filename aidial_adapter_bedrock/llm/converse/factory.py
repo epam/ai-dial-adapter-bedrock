@@ -55,6 +55,7 @@ def _get_tokenizer_factory(
             CCD.AMAZON_NOVA_PRO
             | CCD.AMAZON_NOVA_LITE
             | CCD.AMAZON_NOVA_MICRO
+            | CCD.AMAZON_NOVA_2_LITE
             | CCD.AI21_JAMBA_1_5_LARGE_V1
             | CCD.AI21_JAMBA_1_5_MINI_V1
             | CCD.ANTHROPIC_CLAUDE_V3_SONNET
@@ -87,12 +88,24 @@ def _get_tokenizer_factory(
             | CCD.ANTHROPIC_CLAUDE_V5_5_HAIKU
             | CCD.ANTHROPIC_CLAUDE_V5_5_OPUS
             | CCD.ANTHROPIC_CLAUDE_V5_5_SONNET
+            | CCD.ANTHROPIC_CLAUDE_V5_1_FABLE
+            | CCD.ANTHROPIC_CLAUDE_V5_2_FABLE
             | CCD.DEEPSEEK_R1_V2
             | CCD.DEEPSEEK_V3_2
             | CCD.MINIMAX_M21
             | CCD.MINIMAX_M25
             | CCD.MISTRAL_DEVSTRAL_2_123B
+            | CCD.MISTRAL_MAGISTRAL_SMALL_2509
+            | CCD.MISTRAL_MINISTRAL_3_3B
+            | CCD.MISTRAL_MINISTRAL_3_8B
+            | CCD.MISTRAL_MINISTRAL_3_14B
+            | CCD.MISTRAL_LARGE_2402_V1
+            | CCD.MISTRAL_LARGE_3_675B
+            | CCD.MISTRAL_SMALL_2402_V1
+            | CCD.MISTRAL_PIXTRAL_LARGE_2502_V1
             | CCD.MOONSHOTAI_KIMI_K2_5
+            | CCD.MOONSHOTAI_KIMI_K3
+            | CCD.MOONSHOTAI_KIMI_K3_1
             | CCD.NVIDIA_NEMOTRON_NANO_9B_V2
             | CCD.NVIDIA_NEMOTRON_NANO_12B_V2
             | CCD.NVIDIA_NEMOTRON_NANO_3_30B
@@ -101,6 +114,14 @@ def _get_tokenizer_factory(
             | CCD.OPENAI_GPT_OSS_120B
             | CCD.OPENAI_GPT_OSS_SAFEGUARD_20B
             | CCD.OPENAI_GPT_OSS_SAFEGUARD_120B
+            | CCD.QWEN_QWEN3_32B
+            | CCD.QWEN_QWEN3_235B_A22B_2507
+            | CCD.QWEN_QWEN3_CODER_NEXT
+            | CCD.QWEN_QWEN3_NEXT_80B_A3B
+            | CCD.QWEN_QWEN3_VL_235B_A22B
+            | CCD.WRITER_PALMYRA_VISION_7B
+            | CCD.XAI_GROK_4_6
+            | CCD.XAI_GROK_4_7
             | CCD.ZAI_GLM_4_7
             | CCD.ZAI_GLM_4_7_FLASH
             | CCD.ZAI_GLM_5

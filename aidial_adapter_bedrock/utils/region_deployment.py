@@ -53,6 +53,10 @@ class RegionInferenceDeployment(Enum):
     def APAC(self) -> RegionDeployment[Self]:
         return self._create_region_variant(InferenceRegion.APAC)
 
+    @property
+    def GLOBAL(self) -> RegionDeployment[Self]:
+        return self._create_region_variant(InferenceRegion.GLOBAL)
+
     def _create_region_variant(
         self, region: InferenceRegion
     ) -> RegionDeployment[Self]:
