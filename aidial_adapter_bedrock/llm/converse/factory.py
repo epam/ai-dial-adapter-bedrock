@@ -88,8 +88,6 @@ def _get_tokenizer_factory(
             | CCD.ANTHROPIC_CLAUDE_V5_5_HAIKU
             | CCD.ANTHROPIC_CLAUDE_V5_5_OPUS
             | CCD.ANTHROPIC_CLAUDE_V5_5_SONNET
-            # Fable 5.1 and 5.2 reject the CountTokens API:
-            # > The provided model doesn't support counting tokens.
             | CCD.ANTHROPIC_CLAUDE_V5_1_FABLE
             | CCD.ANTHROPIC_CLAUDE_V5_2_FABLE
             | CCD.DEEPSEEK_R1_V2

@@ -379,6 +379,11 @@ def supports_tools(deployment: D) -> bool:
         D.QWEN_QWEN3_VL_235B_A22B,
         D.XAI_GROK_4_6,
         D.XAI_GROK_4_7,
+        # Magistral Small and Palmyra Vision are supposed to support tools,
+        # but Magistral returns tool calls as plain text,
+        # and Palmyra Vision rejects tool definitions.
+        # D.MISTRAL_MAGISTRAL_SMALL_2509,
+        # D.WRITER_PALMYRA_VISION_7B,
         # DeepSeek via Converse API doesn't support tools even though
         # tool support is claimed in the official documentation:
         # https://api-docs.deepseek.com/guides/function_calling
@@ -389,6 +394,25 @@ def supports_tools(deployment: D) -> bool:
         D.COHERE_COMMAND_R_V1,
         D.COHERE_COMMAND_R_PLUS_V1,
     ]
+
+
+def rejects_streaming_tool_use(deployment: D) -> bool:
+    # These models are supposed to support tools in streaming mode,
+    # but reject them with:
+    # > This model doesn't support tool use in streaming mode.
+    return deployment in [
+        D.MISTRAL_LARGE_2402_V1,
+        D.MISTRAL_SMALL_2402_V1,
+        D.MISTRAL_PIXTRAL_LARGE_2502_V1,
+    ]
+
+
+def supports_streaming_tool_use(deployment: D) -> bool:
+    # Qwen3 32B occasionally corrupts tool call arguments in streaming mode.
+    return (
+        not rejects_streaming_tool_use(deployment)
+        and deployment != D.QWEN_QWEN3_32B
+    )
 
 
 def is_stable_with_vacuous_tool_definition(deployment: D) -> bool:
@@ -768,11 +792,21 @@ Chat = Callable[..., Awaitable[ChatCompletionResult]]
 
 @pytest.fixture
 def chat(
-    optimized_latency: bool, openai_client: AsyncAzureOpenAI, stream: bool
+    deployment: Deployment,
+    optimized_latency: bool,
+    openai_client: AsyncAzureOpenAI,
+    stream: bool,
 ):
     async def _inner(
         **kwargs: Unpack[ChatCompletionArgs],
     ) -> ChatCompletionResult:
+        if (
+            stream
+            and (kwargs.get("tools") or kwargs.get("functions"))
+            and not supports_streaming_tool_use(deployment.origin)
+        ):
+            pytest.skip("The model doesn't support tools in streaming mode")
+
         kwargs["configuration"] = kwargs.get("configuration") or {}
         if optimized_latency:
             kwargs["configuration"]["performanceConfig"] = {
@@ -1205,10 +1239,16 @@ async def test_forced_tool_choice(chat: Chat):
 
 @_deployment_spec(select(pred(supports_tools), deployments))
 async def test_tool_calls_without_tool_definitions(
-    deployment: D, optimized_latency: bool, chat: Chat
+    deployment: D, optimized_latency: bool, stream: bool, chat: Chat
 ):
     origin = deployment.origin
-    if origin == D.ANTHROPIC_CLAUDE_V3_SONNET:
+    if stream and rejects_streaming_tool_use(origin):
+        exc = ExpectedException(
+            type=BadRequestError,
+            message="This model doesn't support tool use in streaming mode",
+            status_code=400,
+        )
+    elif origin == D.ANTHROPIC_CLAUDE_V3_SONNET:
         exc = ExpectedException(
             type=BadRequestError,
             message="Requests which include `tool_use` or `tool_result` blocks must define tools.",

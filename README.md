@@ -113,10 +113,10 @@ Note that a model supports `/truncate_prompt` endpoint if and only if it support
 |MiniMax|MiniMax M2.1|minimax.minimax-m2.1|text-to-text|🟡|🟡|✅|✅|Converse API|
 |Mistral AI|Devstral 2 123B|mistral.devstral-2-123b|text-to-text|🟡|🟡|✅|✅|Converse API|
 |Mistral AI|Mistral Large 3 675B|mistral.mistral-large-3-675b-instruct|(text/image)-to-text|🟡|🟡|✅|✅|Converse API|
-|Mistral AI|Mistral Large (24.02)|mistral.mistral-large-2402-v1:0|(text/document)-to-text|🟡|🟡|✅|✅|Converse API|
+|Mistral AI|Mistral Large (24.02)|mistral.mistral-large-2402-v1:0|text-to-text|🟡|🟡|✅|✅|Converse API|
 |Mistral AI|Mistral Small (24.02)|mistral.mistral-small-2402-v1:0|text-to-text|🟡|🟡|✅|✅|Converse API|
-|Mistral AI|Pixtral Large (25.02)|mistral.pixtral-large-2502-v1:0|(text/image/document)-to-text|🟡|🟡|✅|✅|Converse API|
-|Mistral AI|Magistral Small (25.09)|mistral.magistral-small-2509|(text/image)-to-text|🟡|🟡|❌|✅|Converse API|
+|Mistral AI|Pixtral Large (25.02)|mistral.pixtral-large-2502-v1:0|(text/image)-to-text|🟡|🟡|✅|✅|Converse API|
+|Mistral AI|Magistral Small (25.09)|mistral.magistral-small-2509|(text/image)-to-text|🟡|🟡|✅|✅|Converse API|
 |Mistral AI|Ministral 3 14B|mistral.ministral-3-14b-instruct|(text/image)-to-text|🟡|🟡|✅|✅|Converse API|
 |Mistral AI|Ministral 3 8B|mistral.ministral-3-8b-instruct|(text/image)-to-text|🟡|🟡|✅|✅|Converse API|
 |Mistral AI|Ministral 3 3B|mistral.ministral-3-3b-instruct|(text/image)-to-text|🟡|🟡|✅|✅|Converse API|
@@ -136,7 +136,7 @@ Note that a model supports `/truncate_prompt` endpoint if and only if it support
 |Qwen|Qwen3 235B A22B 2507|qwen.qwen3-235b-a22b-2507-v1:0|text-to-text|🟡|🟡|✅|✅|Converse API|
 |Qwen|Qwen3 32B|qwen.qwen3-32b-v1:0|text-to-text|🟡|🟡|✅|✅|Converse API|
 |Qwen|Qwen3 Coder Next|qwen.qwen3-coder-next|text-to-text|🟡|🟡|✅|✅|Converse API|
-|Writer|Palmyra Vision 7B|writer.palmyra-vision-7b|(text/image)-to-text|🟡|🟡|❌|✅|Converse API|
+|Writer|Palmyra Vision 7B|writer.palmyra-vision-7b|(text/image)-to-text|🟡|🟡|✅|✅|Converse API|
 |xAI|Grok 4.7|xai.grok-4.7|(text/image)-to-text|🟡|🟡|✅|✅|Converse API|
 |xAI|Grok 4.6|xai.grok-4.6|(text/image)-to-text|🟡|🟡|✅|✅|Converse API|
 |Z.ai|GLM 5|zai.glm-5|text-to-text|🟡|🟡|✅|✅|Converse API|
